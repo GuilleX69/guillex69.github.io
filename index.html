@@ -1,147 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skin="phosphor">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Guillermo Ramirez | DevOps Engineer</title>
-
-<link rel="stylesheet" href="css/styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guillermo Ramirez</title>
+<meta name="claude:search" content="Personal portal of Guillermo Ramirez, Senior DevOps Engineer. A retro text-mode site with a car drawn in characters, a terminal that takes commands, and links to a resume, a 1976 Ford Maverick restoration and a futures trading journal.">
+<meta name="description" content="Personal portal of Guillermo Ramirez, Senior DevOps Engineer. A retro text-mode site with a car drawn in characters, a terminal that takes commands, and links to a resume, a 1976 Ford Maverick restoration and a futures trading journal.">
+<script>try{document.documentElement.dataset.skin=localStorage.getItem("skin")||"phosphor"}catch{}</script>
+<link rel="stylesheet" href="css/terminal.css">
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="resume.html">Resume</a><a href="maverick.html">Maverick</a><a href="TradingWithGuillermo.html">Trading</a></nav><button id="skin" type="button">Theme</button></div></header>
+<main id="main">
+<section class="hero"><canvas id="car" role="img" aria-label="A 1976 Ford Maverick drawn in text characters, driving at night"></canvas>
+<div class="wrap"><h1>Hello, friend.</h1>
+<p>I’m Guillermo Ramirez, a Senior DevOps Engineer who really enjoys surfing the internet. Hope you are doing well today.</p>
+<div class="acts"><a class="btn" href="resume.html">Read my resume</a><a class="btn quiet" href="#shell">Use the terminal</a></div>
+<button class="motion" id="motion" type="button">Stop the car</button></div></section>
 
-<header>
-    <h1>Guillermo Ramirez</h1>
-    <div class="subtitle">DevOps Engineer</div>
+<section id="shell"><div class="wrap"><h2>Ask the terminal</h2><p>Type a command or press one of the buttons. Arrow up brings back your last command.</p>
+<div class="term" id="term"><div id="log" role="log"></div><form id="prompt"><label for="cmd">guest@guillermo $</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"></form></div>
+<div class="keys" id="keys"><button type="button" data-run="ls">ls</button><button type="button" data-run="skills">skills</button><button type="button" data-run="certs">certs</button><button type="button" data-run="cat maverick">cat maverick</button><button type="button" data-run="drive">drive</button><button type="button" data-run="theme dos">theme dos</button><button type="button" data-run="clear">clear</button></div></div></section>
 
-    <div class="theme-buttons">
-        <button onclick="setTheme('default')">🌙 Dark</button>
-        <button onclick="setTheme('light')">☀️ Light</button>
-        <button onclick="setTheme('hacker')">🟢 Hacker</button>
-    </div>
-</header>
+<section class="alt"><div class="wrap"><h2>What I’m working on</h2><div class="rows">
+<div class="row"><div><h3>Ford Maverick 1976</h3></div><div><p>I am restoring a V8 289 Maverick and documenting the whole process: diagnosis, mods plan and photos.</p><a class="more" href="maverick.html">See the restoration</a></div></div>
+<div class="row"><div><h3>Futures trading</h3></div><div><p>I trade futures on NinjaTrader and document my trades, with a YouTube channel as well.</p><a class="more" href="TradingWithGuillermo.html">Open the trading journal</a></div></div>
+<div class="row"><div><h3>Fish tank and plants</h3></div><div><p>I started working on a fish tank, plus plants and other bits of nature.</p></div></div>
+<div class="row"><div><h3>Max</h3></div><div><p>My dog. I really enjoy taking photos of him.</p></div></div>
+<div class="row"><div><h3>Tech stack</h3></div><div><p>I keep improving it, and not only for work. It is my hobby.</p></div></div>
+</div></div></section>
 
-<div class="container">
-
-    <!-- SUMMARY -->
-    <div class="card">
-        <h2>Summary</h2>
-        <p>
-            Senior DevOps Engineer with experience since 2018 designing and implementing scalable multi-cloud solutions 
-            across AWS, Azure, GCP, and OCI. Certified across major cloud platforms, with strong expertise in Kubernetes, 
-            Infrastructure as Code, CI/CD automation, and high-availability architectures. Proven track record in cloud 
-            migrations, security hardening, and building production-grade platforms. Passionate about continuous improvement, 
-            emerging technologies, and delivering reliable, secure systems at scale.
-        </p>
-    </div>
-
-    <!-- CERTIFICATIONS -->
-    <div class="card">
-        <h2>Certifications</h2>
-        <ul>
-            <li><a href="https://drive.google.com/file/d/1HLx8PStgmAHycyzQOCdINY5n4NyFWf8y/view" target="_blank">CCNA</a></li>
-            <li><a href="https://drive.google.com/file/d/1a3PUxJDBMZgDgP8cgY72NHALntsaOZ12/view" target="_blank">Cisco Cybersecurity</a></li>
-            <li><a href="https://drive.google.com/file/d/1N_KIYiKUzKRnnPaIt_GPC0jM_YFIUJvK/view" target="_blank">Cisco NDG Linux</a></li>
-            <li><a href="https://drive.google.com/file/d/14nWmyOc12iYkTIWZVhoUVjI8sHemKyLX/view" target="_blank">Juniper JNCIA-SEC</a></li>
-            <li><a href="https://www.credly.com/users/guillermo-ramirez.69f7c4bd" target="_blank">AWS Certifications (Credly)</a></li>
-            <li><a href="https://drive.google.com/file/d/1wqtAy3lBTMdb14DDE57jdplYdxumZJSo/view" target="_blank">OCI Certification</a></li>
-            <li><a href="https://learn.microsoft.com/en-us/users/guillermoenriqueramirezrosas-2693/" target="_blank">Azure Trainings</a></li>
-        </ul>
-    </div>
-
-    <!-- EXPERIENCE -->
-    <div class="card">
-        <h2>Experience</h2>
-
-        <div class="timeline">
-
-            <!-- HOME DEPOT -->
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3>Sr. DevOps Engineer</h3>
-                    <span class="company">The Home Depot</span>
-                    <span class="date">2025 – Present</span>
-
-                    <ul>
-                        <li>Leading multi-cloud DevOps architecture across AWS, Azure, GCP, and OCI.</li>
-                        <li>Standardized IaC with Terraform, enabling reusable modules and faster deployments.</li>
-                        <li>Architected Kubernetes platforms (EKS, GKE) with Helm and observability stacks (ELK, Loki).</li>
-                        <li>Directed cloud migrations improving cost, resilience, and security posture.</li>
-                        <li>Built CI/CD pipelines (GitHub Actions, TeamCity, Octopus) reducing release cycles.</li>
-                        <li>Implemented observability frameworks (CloudWatch, Grafana, Loki) with SLO-based alerting.</li>
-                        <li>Strengthened security via patching, incident response, and threat mitigation.</li>
-                        <li>Designed AI/data platforms (BigQuery, Looker, FastAPI, Gemini).</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- SOFTTEK -->
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3>DevOps Engineer</h3>
-                    <span class="company">Softtek</span>
-                    <span class="date">2023 – 2025</span>
-
-                    <ul>
-                        <li>Improved reliability across AWS, Azure, and GCP production environments.</li>
-                        <li>Automated infrastructure provisioning using Terraform.</li>
-                        <li>Designed Kubernetes-based scalable architectures.</li>
-                        <li>Built CI/CD pipelines (Jenkins, GitHub Actions) with automated testing.</li>
-                        <li>Developed monitoring dashboards (CloudWatch, Looker).</li>
-                        <li>Applied SRE practices reducing MTTR and improving incident response.</li>
-                        <li>Automated operations using Python, Bash, and PowerShell.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- ARKONDATA -->
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3>DevOps Engineer</h3>
-                    <span class="company">ArkonData</span>
-                    <span class="date">2023</span>
-
-                    <ul>
-                        <li>Enhanced multi-cloud environments across AWS, Azure, and GCP.</li>
-                        <li>Automated deployments using Terraform.</li>
-                        <li>Implemented Kubernetes solutions for scaling and resilience.</li>
-                        <li>Built CI/CD pipelines with Jenkins and GitHub Actions.</li>
-                        <li>Improved monitoring and incident detection with CloudWatch.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- IPICYT -->
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3>Cloud Migration Operator</h3>
-                    <span class="company">IPICYT</span>
-                    <span class="date">2020 – 2023</span>
-
-                    <ul>
-                        <li>Managed Kubernetes clusters on AKS for microservices.</li>
-                        <li>Automated infrastructure across OCI, AWS, and Azure.</li>
-                        <li>Built data pipelines using ODI and Azure Functions.</li>
-                        <li>Configured load balancers and ingress for HA systems.</li>
-                        <li>Improved CI/CD using Azure DevOps pipelines.</li>
-                        <li>Conducted security audits and vulnerability assessments.</li>
-                    </ul>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-</div> 
-
-<footer>
-© 2026 Guillermo Ramirez
-<br>
-Last Updated: <span id="last-update"></span>
-</footer>
-
-<script src="js/script.js"></script>
-
+<section class="band"><div class="wrap"><div><h2>Are you a recruiter?</h2><p>Multi-cloud DevOps: AWS, Azure, GCP and OCI, with Kubernetes and Terraform.</p></div><a class="btn" href="resume.html">Read my resume</a></div></section>
+<section><div class="wrap"><h2>Find me online</h2><ul class="links" id="links"></ul></div></section>
+</main>
+<footer><div class="wrap">© 2026 Guillermo Ramirez</div></footer>
+<script src="js/data.js"></script>
+<script src="js/terminal.js"></script>
 </body>
 </html>
