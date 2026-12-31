@@ -92,14 +92,6 @@ dialog::backdrop{background:#000c}
 dialog img{display:block;max-width:100%;max-height:76vh;margin:0 auto 12px}
 dialog div{display:flex;gap:8px;justify-content:space-between}
 
-/* Trades */
-.scroll{overflow-x:auto;margin-top:28px}
-.scroll table{width:100%;min-width:620px;border-collapse:collapse}
-.scroll th,.scroll td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
-.empty{margin-top:28px;border:2px dashed var(--line);padding:28px}
-.sum{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:24px}
-.sum b{color:var(--hot)}
-
 @media(max-width:700px){
   .row{grid-template-columns:minmax(0,1fr)}
   .bar .wrap{padding:0 4px}.bar a{padding:0 9px;font-size:15px}.bar button span{display:none}

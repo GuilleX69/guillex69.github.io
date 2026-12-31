@@ -137,24 +137,23 @@ if (canvas) {
 const term = $("#term");
 if (term) {
   const input = $("#cmd"), form = $("#prompt"), log = $("#log");
-  const PAGES = { resume: "resume.html", "car-restoration": "car-restoration.html", trading: "TradingWithGuillermo.html" };
+  const PAGES = { resume: "resume.html", "car-restoration": "car-restoration.html" };
   const TEXT = {
     about: "Guillermo Ramirez. Senior DevOps Engineer, working in the field since 2018.\nI really enjoy surfing the internet, and the terminal is my hobby as much as my job.",
     "car-restoration": "1976 Ford Maverick, V8 289. Restoring it and documenting the whole process.\nType: open car-restoration",
-    trading: "I trade futures on NinjaTrader and document my trades.\nType: open trading",
     fishtank: "Just getting started: a fish tank, some plants and other bits of nature.",
     max: "Max is my dog. I take a lot of photos of him.",
     goals: "Keep growing my tech stack. Not only for work, it is my hobby.",
     resume: "Senior DevOps Engineer. AWS, Azure, GCP and OCI.\nType: open resume",
   };
   const say = (text, cls = "") => log.append(make("pre", text, { className: cls }));
-  const key = (a) => (a || "").toLowerCase().replace(/^\.?\//, "").replace(/\.(txt|html|md)$|\/$/g, "").replace("tradingwithguillermo", "trading").replace(/^maverick$/, "car-restoration");
+  const key = (a) => (a || "").toLowerCase().replace(/^\.?\//, "").replace(/\.(txt|html|md)$|\/$/g, "").replace(/^maverick$/, "car-restoration");
   const CMDS = {
     help: () => say("ls            what is here\ncat <name>    read about it\nopen <name>   go to its page\nskills        my tools\ncerts         certifications\ntheme <name>  change colors\ndrive, stop   control the car\nclear         clean screen"),
     ls: () => say(Object.keys(TEXT).join("   ")),
     whoami: () => say(TEXT.about),
     cat: (a) => say(TEXT[key(a)] ?? `No file named "${a || ""}". Type ls to see the names.`),
-    open: (a) => PAGES[key(a)] ? (say("Opening " + key(a)), location.assign(PAGES[key(a)])) : say(`"${a || ""}" has no page. Try resume, car-restoration or trading.`),
+    open: (a) => PAGES[key(a)] ? (say("Opening " + key(a)), location.assign(PAGES[key(a)])) : say(`"${a || ""}" has no page. Try resume or car-restoration.`),
     skills: () => say("cloud           AWS, Azure, GCP, OCI\ncontainers      Kubernetes (EKS, GKE, AKS), Helm\ninfrastructure  Terraform\nci/cd           GitHub Actions, Jenkins, TeamCity, Octopus, Azure DevOps\nobservability   CloudWatch, Grafana, Loki, ELK\nscripting       Python, Bash, PowerShell\ndata and ai     BigQuery, Looker, FastAPI, Gemini"),
     certs: () => say("CCNA\nCisco Cybersecurity\nCisco NDG Linux\nJuniper JNCIA-SEC\nAWS certifications\nOCI certification\nLinks to each one: open resume"),
     theme: (a) => SKINS.includes(a) ? (setSkin(a), say("Theme set to " + a)) : say("Choose one: " + SKINS.join(", ")),
@@ -204,23 +203,6 @@ if (gallery) {
   $("#next").addEventListener("click", () => show(now + 1));
   $("#shut").addEventListener("click", () => box.close());
   box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(now - 1); if (e.key === "ArrowRight") show(now + 1); });
-}
-
-/* ---------- Trades ---------- */
-const trades = $("#trades");
-if (trades && TRADES.length) {
-  $("#notrades").hidden = true; $("#journal").hidden = false;
-  const usd = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
-  const wins = TRADES.filter((t) => t.result > 0).length;
-  for (const [k, v] of [["Trades", TRADES.length], ["Winning trades", Math.round((100 * wins) / TRADES.length) + "%"], ["Total result", usd(TRADES.reduce((a, t) => a + t.result, 0))]]) {
-    const p = make("p", k + " "); p.append(make("b", String(v))); $("#sum").append(p);
-  }
-  for (const t of [...TRADES].sort((a, b) => b.date.localeCompare(a.date))) {
-    const tr = make("tr");
-    for (const v of [t.date, t.market, t.side, usd(t.result), t.note]) tr.append(make("td", v));
-    const td = make("td"); if (t.video) td.append(make("a", "Watch", { href: t.video })); tr.append(td);
-    trades.append(tr);
-  }
 }
 
 setSkin(SKINS.includes(root.dataset.skin) ? root.dataset.skin : "phosphor");
