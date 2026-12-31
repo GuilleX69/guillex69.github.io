@@ -137,10 +137,10 @@ if (canvas) {
 const term = $("#term");
 if (term) {
   const input = $("#cmd"), form = $("#prompt"), log = $("#log");
-  const PAGES = { resume: "resume.html", maverick: "maverick.html", trading: "TradingWithGuillermo.html" };
+  const PAGES = { resume: "resume.html", "car-restoration": "car-restoration.html", trading: "TradingWithGuillermo.html" };
   const TEXT = {
     about: "Guillermo Ramirez. Senior DevOps Engineer, working in the field since 2018.\nI really enjoy surfing the internet, and the terminal is my hobby as much as my job.",
-    maverick: "1976 Ford Maverick, V8 289. Restoring it and documenting the whole process.\nType: open maverick",
+    "car-restoration": "1976 Ford Maverick, V8 289. Restoring it and documenting the whole process.\nType: open car-restoration",
     trading: "I trade futures on NinjaTrader and document my trades.\nType: open trading",
     fishtank: "Just getting started: a fish tank, some plants and other bits of nature.",
     max: "Max is my dog. I take a lot of photos of him.",
@@ -148,13 +148,13 @@ if (term) {
     resume: "Senior DevOps Engineer. AWS, Azure, GCP and OCI.\nType: open resume",
   };
   const say = (text, cls = "") => log.append(make("pre", text, { className: cls }));
-  const key = (a) => (a || "").toLowerCase().replace(/^\.?\//, "").replace(/\.(txt|html|md)$|\/$/g, "").replace("tradingwithguillermo", "trading");
+  const key = (a) => (a || "").toLowerCase().replace(/^\.?\//, "").replace(/\.(txt|html|md)$|\/$/g, "").replace("tradingwithguillermo", "trading").replace(/^maverick$/, "car-restoration");
   const CMDS = {
     help: () => say("ls            what is here\ncat <name>    read about it\nopen <name>   go to its page\nskills        my tools\ncerts         certifications\ntheme <name>  change colors\ndrive, stop   control the car\nclear         clean screen"),
     ls: () => say(Object.keys(TEXT).join("   ")),
     whoami: () => say(TEXT.about),
     cat: (a) => say(TEXT[key(a)] ?? `No file named "${a || ""}". Type ls to see the names.`),
-    open: (a) => PAGES[key(a)] ? (say("Opening " + key(a)), location.assign(PAGES[key(a)])) : say(`"${a || ""}" has no page. Try resume, maverick or trading.`),
+    open: (a) => PAGES[key(a)] ? (say("Opening " + key(a)), location.assign(PAGES[key(a)])) : say(`"${a || ""}" has no page. Try resume, car-restoration or trading.`),
     skills: () => say("cloud           AWS, Azure, GCP, OCI\ncontainers      Kubernetes (EKS, GKE, AKS), Helm\ninfrastructure  Terraform\nci/cd           GitHub Actions, Jenkins, TeamCity, Octopus, Azure DevOps\nobservability   CloudWatch, Grafana, Loki, ELK\nscripting       Python, Bash, PowerShell\ndata and ai     BigQuery, Looker, FastAPI, Gemini"),
     certs: () => say("CCNA\nCisco Cybersecurity\nCisco NDG Linux\nJuniper JNCIA-SEC\nAWS certifications\nOCI certification\nLinks to each one: open resume"),
     theme: (a) => SKINS.includes(a) ? (setSkin(a), say("Theme set to " + a)) : say("Choose one: " + SKINS.join(", ")),
@@ -183,10 +183,9 @@ if (term) {
   });
   term.addEventListener("click", () => { if (!String(getSelection())) input.focus({ preventScroll: true }); });
   $("#keys").addEventListener("click", (e) => { if (e.target.dataset.run) run(e.target.dataset.run); });
-  run("help"); term.scrollTop = 0;
 }
 
-/* ---------- Maverick gallery ---------- */
+/* ---------- Car gallery ---------- */
 const gallery = $("#gallery");
 if (gallery) {
   const box = $("#viewer"), big = $("#viewer img");

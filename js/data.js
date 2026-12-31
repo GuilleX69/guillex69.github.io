@@ -8,8 +8,8 @@ const LINKS = {
   Instagram: "",
 };
 
-// Maverick photos: assets/maverick-photos/maverick1.jpeg, maverick2.jpeg ...
-const PHOTOS = { path: "assets/maverick-photos/maverick", ext: ".jpeg", total: 42 };
+// Car photos: assets/car-restoration/photo1.jpeg, photo2.jpeg ... Update total when you add more.
+const PHOTOS = { path: "assets/car-restoration/photo", ext: ".jpeg", total: 19 };
 
 // One line per trade. result is profit or loss in USD, after fees. Example:
 // { date: "2026-01-15", market: "MNQ", side: "Long", result: 42.5, note: "Why I took it", video: "https://..." },
